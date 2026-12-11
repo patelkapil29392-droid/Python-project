@@ -1,0 +1,83 @@
+class Food:#food class
+   item1={"Panner Tikka":100.0}
+   item2={"Panner Masala":150.0}
+   item3={"Dal Tadka":130.0}
+   item4={"Jeera Rice":120.0}
+   item5={"Paw Bhaji":110.0}
+
+class Restaurant (Food):# Restaurant class
+     B=0
+   @classmethod
+   def Dispaly(cls):# Menu
+      print(f''' ------------Welcome to the King Restaurent -------------
+       Place the order ----
+       #### Menu is--
+       1.{cls.item1}
+       2.{cls.item2}
+       3.{cls.item3}
+       4.{cls.item4}
+       5.{cls.item5}
+       ''')
+
+   def Total_Bill(self,bill):# Total amount
+      self.Tbill=bill
+      print('Total Bill: ',self.Tbill)
+      
+   
+   @classmethod
+   def P_ord(cls):   
+      choice=int(input('enter a choice '))
+      Quant=int(input('How much quantity '))
+      print('@@Thanks for order@@') 
+      if choice==1 :
+         print(cls.item1,"\nQuantity:",Quant,sep=' ')
+         print('Bill: ',Quant*cls.item1['Panner Tikka'])
+         B= Quant*cls.item1['Panner Tikka']
+         return B
+      elif choice==2 :
+         print(cls.item2,"\nQuantity:",Quant,sep=' ')
+         print('Bill: ',Quant*cls.item2['Panner Masala'])
+         B= Quant*cls.item2['Panner Masala']
+         return B
+
+      elif choice==3 :
+         print(cls.item3,"\nQuantity:",Quant,sep=' ')
+         print('Bill: ',Quant*cls.item3['Dal Tadka'])
+         B= Quant*cls.item3['Dal Tadka']
+         return B
+      
+      elif choice==4 :
+         
+         print(cls.item4,"\nQuantity:",Quant,sep=' ')
+         print('Bill: ',Quant*cls.item4['Jeera Rice'])
+         B= Quant*cls.item4['Jeera Rice']
+         return B
+
+      elif choice==5:
+         print(cls.item5,"\nQuantity:",Quant,sep=' ')
+         print('Bill: ',Quant*cls.item5['Paw Bhaji'])
+         B= Quant*cls.item5['Paw Bhaji']
+         return B
+      else:
+         print('please correct choice is select')
+         
+   
+sum=0
+ct1=Restaurant()
+while True:
+   Restaurant.Dispaly()
+   Amt=Restaurant.P_ord()
+   sum+=Amt
+   Cont=int(input('If you want to continue press 1 or 0 for exit '))
+   if Cont==0:
+      break
+ct1.Total_Bill(sum)
+print('''######Thanks for visiting King Restaurent#####
+  
+  --------Visit Again--------''')
+exit(0)
+
+
+     
+
+     
