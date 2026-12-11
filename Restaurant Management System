@@ -60,7 +60,7 @@ class Restaurant (Food):# Restaurant class
          return B
       else:
          print('please correct choice is select')
-         
+         return 0
    
 sum=0
 ct1=Restaurant()
